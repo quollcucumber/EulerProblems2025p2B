@@ -1,0 +1,28 @@
+#include <bits/stdc++.h>
+#define int long long
+using namespace std;
+
+signed main() {
+    int total = 0;
+    for(int i = 10000; i <= 99999; i++) {
+        //trys all combinations of I
+        map<int, int> m;
+        int val  = i;
+        for(int j = 0; j < 5; j++) {
+            m[val % 10]++; // adds this digit;
+            val /= 10;
+        }
+        map<int, int> digitcheck;
+        for(pair<int, int> j : m) {
+           digitcheck[j.second]++;
+        }
+        if(digitcheck[1] == 3 && digitcheck[2] == 1) {
+            //If there is three ones and one two, add one
+            total++;
+        }
+    }
+    //Print total
+    cout<<total<<'\n';
+    return 0;
+
+}
